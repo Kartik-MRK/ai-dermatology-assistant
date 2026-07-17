@@ -11,6 +11,7 @@ dependencies = [
     "groq>=1.5.0",
     "gtts>=2.5.4",
     "numpy>=2.4.6",
+    "opencv-python-headless>=5.0.0.93",
     "path>=17.1.1",
     "pillow>=12.3.0",
     "pyaudio>=0.2.14",
