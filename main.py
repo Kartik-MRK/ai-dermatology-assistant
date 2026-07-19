@@ -2,10 +2,14 @@ from pathlib import Path
 
 import gradio as gr
 
-#from doctor_brain import brain_of_the_doctor
-from doctor_brain_groq import brain_of_the_doctor
+#from doctor_brain_groq import brain_of_the_doctor  # direct Groq import (kept for reference)
+from doctor_brain import brain_of_the_doctor, call_llm  # routes via LLM_BACKEND in .env
 from doctor_voice import convert_text_to_doctor_audio
+from memory_manager import MemoryManager
 from patient_voice import transcribe_patient_voice
+
+# One MemoryManager instance per process — persists across Gradio calls via JSON files.
+_memory = MemoryManager()
 
 
 APP_TITLE = "AI Skin Specialist"
@@ -461,13 +465,38 @@ def process_inputs(audio_filepath, image_filepath, video_filepath):
         raise gr.Error("Please upload a skin image or video before analysis.")
 
     patient_text = transcribe_patient_voice(audio_filepath)
+
+    # ── Memory pipeline ────────────────────────────────────────────────────────
+    # Build context BEFORE appending current message (history only).
+    memory_context = _memory.build_prompt_context()
+
+    # Step 1 — append user message to recent buffer.
+    _memory.add_message("user", patient_text)
+
+    # Step 2 — update patient memory if message contains stable facts.
+    try:
+        _memory.maybe_update_patient_memory(patient_text, call_llm)
+    except Exception:
+        pass  # non-blocking; memory update failure must not break the response
+
+    # Step 3 — compress buffer if over token budget.
+    try:
+        _memory.maybe_compress(call_llm)
+    except Exception:
+        pass
+    # ──────────────────────────────────────────────────────────────────────────
+
     doctor_text = brain_of_the_doctor(
         patient_text=patient_text,
         image_filepath=image_filepath,
         video_filepath=video_filepath,
+        memory_context=memory_context,
     )
-    doctor_audio = convert_text_to_doctor_audio(doctor_text)
 
+    # Step 1 (assistant turn) — append response to buffer.
+    _memory.add_message("assistant", doctor_text)
+
+    doctor_audio = convert_text_to_doctor_audio(doctor_text)
     return patient_text, doctor_text, str(Path(doctor_audio))
 
 

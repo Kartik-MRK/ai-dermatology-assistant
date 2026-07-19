@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings &amp; Voice Interaction - DermAI Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#859490",
+                    "on-primary-fixed-variant": "#005047",
+                    "surface-bright": "#3a3939",
+                    "on-tertiary-container": "#5b22c4",
+                    "surface-container-high": "#2a2a2a",
+                    "secondary-container": "#0566d9",
+                    "on-surface": "#e5e2e1",
+                    "surface-variant": "#353534",
+                    "surface-glass": "rgba(255, 255, 255, 0.03)",
+                    "secondary": "#adc6ff",
+                    "on-secondary-fixed": "#001a42",
+                    "inverse-primary": "#006b5f",
+                    "on-primary": "#003731",
+                    "text-secondary": "#9CA3AF",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary": "#002e6a",
+                    "primary-fixed": "#62fae3",
+                    "on-secondary-fixed-variant": "#004395",
+                    "surface-elevated": "#161616",
+                    "on-primary-container": "#00574d",
+                    "surface-dim": "#131313",
+                    "background": "#131313",
+                    "on-background": "#e5e2e1",
+                    "on-tertiary": "#3c0091",
+                    "surface-container-highest": "#353534",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "text-primary": "#F9FAFB",
+                    "on-tertiary-fixed": "#23005c",
+                    "inverse-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#c9b2ff",
+                    "surface-container": "#201f1f",
+                    "surface-tint": "#3cddc7",
+                    "medical-teal": "#2DD4BF",
+                    "on-primary-fixed": "#00201c",
+                    "surface-deep": "#0B0B0B",
+                    "tertiary": "#e2d3ff",
+                    "error": "#ffb4ab",
+                    "surface-container-lowest": "#0e0e0e",
+                    "outline-variant": "#3c4a46",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#1c1b1b",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "surface": "#131313",
+                    "on-surface-variant": "#bacac5",
+                    "tertiary-fixed": "#e9ddff",
+                    "primary-container": "#2dd4bf",
+                    "insight-purple": "#8B5CF6",
+                    "primary-fixed-dim": "#3cddc7",
+                    "primary": "#57f1db",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "on-secondary-container": "#e6ecff",
+                    "diagnostic-blue": "#3B82F6",
+                    "critical-red": "#EF4444"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "stack-sm": "8px",
+                    "margin-mobile": "16px",
+                    "container-max": "1200px",
+                    "margin-desktop": "48px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0B0B0B; color: #F9FAFB; }
+        
+        /* Voice Animation */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .mic-pulse::before, .mic-pulse::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background-color: #2DD4BF;
+            z-index: -1;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        .mic-pulse::after {
+            animation-delay: 1s;
+        }
+
+        @keyframes wave {
+            0% { transform: scaleY(0.2); }
+            50% { transform: scaleY(1); }
+            100% { transform: scaleY(0.2); }
+        }
+        .waveform-bar {
+            width: 4px;
+            background-color: #2DD4BF;
+            border-radius: 2px;
+            animation: wave 1s ease-in-out infinite;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #859490; }
+    </style>
+</head>
+<body class="font-body-md antialiased h-screen overflow-hidden flex bg-surface-deep">
+<!-- SideNavBar -->
+<nav class="hidden md:flex h-screen w-[280px] fixed left-0 top-0 border-r border-white/5 bg-surface-elevated z-30">
+<div class="flex flex-col h-full w-full p-stack-md gap-stack-lg">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-4 pt-4">
+<div class="w-8 h-8 rounded bg-medical-teal/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-medical-teal" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-medical-teal tracking-tight">DermAI Pro</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Clinical Instance v2.4</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-4">
+<button class="w-full bg-medical-teal text-surface-deep font-label-md text-label-md py-3 rounded-lg hover:bg-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                    New Analysis
+                </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">New Diagnostic</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Clinical Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container-high text-primary rounded-lg transition-all duration-200 scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-col gap-2 mt-auto border-t border-white/5 pt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">menu_book</span>
+<span class="font-label-sm text-label-sm">Medical Database</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[280px] h-screen overflow-y-auto relative flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 w-full px-gutter border-b border-white/5 bg-surface-dim/80 backdrop-blur-xl docked full-width top-0 sticky z-40">
+<div class="flex items-center gap-6">
+<h2 class="font-headline-md text-headline-md font-extrabold text-medical-teal hidden md:block">DermAI Clinical</h2>
+<nav class="hidden md:flex items-center gap-4">
+<a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#">Diagnostic Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#">Patient Records</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex px-4 py-1.5 border border-critical-red/30 text-critical-red font-label-sm text-label-sm rounded-full hover:bg-critical-red/10 transition-colors items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                    Emergency Protocol
+                </button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Settings Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full pb-32">
+<h2 class="font-display-lg text-display-lg text-text-primary mb-stack-lg">Settings</h2>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Navigation/Sections -->
+<div class="lg:col-span-3 space-y-2">
+<button class="w-full text-left px-4 py-3 bg-surface-container-high border border-white/10 rounded-lg font-label-md text-label-md text-text-primary">Profile</button>
+<button class="w-full text-left px-4 py-3 hover:bg-surface-variant/30 rounded-lg font-label-md text-label-md text-on-surface-variant transition-colors">Account &amp; Security</button>
+<button class="w-full text-left px-4 py-3 hover:bg-surface-variant/30 rounded-lg font-label-md text-label-md text-on-surface-variant transition-colors">Preferences</button>
+<button class="w-full text-left px-4 py-3 hover:bg-surface-variant/30 rounded-lg font-label-md text-label-md text-on-surface-variant transition-colors">Billing</button>
+</div>
+<!-- Right Column: Form Content -->
+<div class="lg:col-span-9 space-y-8">
+<!-- Profile Section -->
+<section class="bg-surface-elevated border border-white/5 rounded-xl p-8 shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-6">User Profile</h3>
+<div class="flex items-start gap-8 mb-8">
+<div class="w-24 h-24 rounded-full bg-surface-variant overflow-hidden flex-shrink-0 relative group cursor-pointer border border-white/10">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A cinematic, high-contrast, perfectly lit portrait of a female Asian doctor in a pristine, futuristic medical setting. The lighting is soft but precise, creating a highly professional and sterile yet empathetic aesthetic. Dark mode ui background context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ_4vzVfO3ONI35rL_eEGrSK7PlfbDV7nkl0ybZpgky8aQTp-ZKcNpadJflCjE4lir9KoAp4YP7eTRoHNqigyTLnqIhcirqAFRf_H7a8pCKMYtiTRlK5FVpIw5_YiB7wnkFiJL0HsfKyND8AtK_tHwgln51gq9-YJZg3RFc1U9iS9vENeZDtFSeSSAmcPSRt3Zed8IG7k0-bB8N3WI0CYeU-MoSFlXxjvZmyLIrOdAyKTN_JThlvjBmcRW2d0YegWUHXyhHm0SyXM"/>
+<div class="absolute inset-0 bg-black/50 hidden group-hover:flex items-center justify-center">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</div>
+</div>
+<div class="flex-grow space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Full Name</label>
+<input class="w-full bg-surface-container border border-white/10 rounded-lg px-4 py-2.5 text-text-primary focus:border-medical-teal focus:ring-1 focus:ring-medical-teal transition-all outline-none font-body-md text-body-md" type="text" value="Dr. Sarah Chen"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Title</label>
+<input class="w-full bg-surface-container border border-white/10 rounded-lg px-4 py-2.5 text-text-primary focus:border-medical-teal focus:ring-1 focus:ring-medical-teal transition-all outline-none font-body-md text-body-md" type="text" value="Chief Dermatologist"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Image Preview Drawer (Floating) -->
+<div class="fixed bottom-8 right-8 w-80 bg-surface-elevated border border-white/10 rounded-xl shadow-2xl p-4 z-20 backdrop-blur-md bg-opacity-90">
+<div class="flex justify-between items-center mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-medical-teal animate-pulse"></span>
+                                Analyzing Scan
+                            </span>
+<button class="text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded bg-surface-variant border border-white/5 overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="A highly detailed, macro photograph of a benign skin mole under a clinical dermatoscope. The image is hyper-realistic, medical grade, with sharp focus on skin texture. Futuristic minimal dark UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqoZGzVo8ewNYLjVVuPgaSQe-_7AP2vQpMppqW4_z_guNxbQMEG7ra4JmSgKSfcQ-2DoppuhgvotSC2c0FIA7el45QiLtS6gPZyF4dW8mvJSXFRe2kAreOuhwOGmHHuhydOyV-ivQWLoi3AsLkOWN-0jkJLj_Gg0QGgZX0WKxc7KJPCgmDMsAIFw7C5k6qXyR7DWnPCZE4pQv_K68bDDLKbAW9w04AaR0qyMYOwkB8F7JdQyHU3Nkm0m3BK8vKf2-4N287GnCIxkY"/>
+<div class="absolute inset-0 bg-medical-teal/20 mix-blend-overlay"></div>
+</div>
+<div class="flex flex-col justify-between">
+<span class="font-label-md text-label-md text-text-primary">Lesion_Scan_042.png</span>
+<div class="flex gap-2">
+<button class="text-critical-red font-label-sm text-label-sm hover:underline">Remove</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- VOICE INTERACTION OVERLAY (Glassmorphic) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xl">
+<div class="flex flex-col items-center max-w-lg w-full p-8">
+<!-- Timer -->
+<div class="font-label-md text-label-md text-medical-teal mb-12 tracking-[0.2em]">00:12</div>
+<!-- Mic Icon & Glow -->
+<div class="relative w-32 h-32 flex items-center justify-center mb-16 mic-pulse">
+<div class="absolute inset-0 bg-medical-teal/20 rounded-full blur-2xl"></div>
+<div class="w-20 h-20 bg-surface-elevated border border-medical-teal/30 rounded-full flex items-center justify-center z-10 shadow-[0_0_40px_rgba(45,212,191,0.2)]">
+<span class="material-symbols-outlined text-4xl text-medical-teal" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+</div>
+<!-- Waveform -->
+<div class="flex items-center gap-1.5 h-12 mb-8">
+<div class="waveform-bar h-4" style="animation-duration: 0.8s;"></div>
+<div class="waveform-bar h-8" style="animation-duration: 1.2s; animation-delay: 0.1s;"></div>
+<div class="waveform-bar h-12" style="animation-duration: 0.9s; animation-delay: 0.2s;"></div>
+<div class="waveform-bar h-6" style="animation-duration: 1.1s; animation-delay: 0.3s;"></div>
+<div class="waveform-bar h-10" style="animation-duration: 1.3s; animation-delay: 0.4s;"></div>
+<div class="waveform-bar h-5" style="animation-duration: 0.7s; animation-delay: 0.5s;"></div>
+<div class="waveform-bar h-9" style="animation-duration: 1.0s; animation-delay: 0.6s;"></div>
+</div>
+<div class="font-headline-md text-headline-md text-white mb-12 animate-pulse">Listening...</div>
+<!-- Actions -->
+<div class="flex gap-4 w-full">
+<button class="flex-1 py-4 border border-white/10 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-white/5 transition-colors backdrop-blur-md">Cancel</button>
+<button class="flex-1 py-4 bg-medical-teal text-surface-deep rounded-xl font-label-md text-label-md hover:bg-primary transition-colors shadow-[0_0_20px_rgba(45,212,191,0.3)]">Process Audio</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

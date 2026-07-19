@@ -36,3 +36,6 @@ assets/
 
 # Gradio/Other temporary files
 flagged/
+
+# Patient memory files (may contain personal/health data — never commit)
+memory/

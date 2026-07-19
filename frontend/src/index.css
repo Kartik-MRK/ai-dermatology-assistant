@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default to Clinical Dark */
+    --color-bg: #080b0e;
+    --bg-gradient: var(--color-bg);
+    --color-sidebar: #0c0f13;
+    --color-card: #12161c;
+    --color-border: #1e2530;
+    --color-accent: #14b8a6;
+    --color-accent-hover: #0d9488;
+    --color-accent-soft: #5eead4;
+    --color-warning: #ef4444;
+    --color-success: #10b981;
+    --color-info: #3b82f6;
+    --color-text-main: #f8fafc;
+    --color-text-muted: #94a3b8;
+  }
+
+  :root[data-theme="clinical-light"] {
+    --color-bg: #f8fafc;
+    --color-sidebar: #f1f5f9;
+    --color-card: #ffffff;
+    --color-border: #e2e8f0;
+    --color-accent: #0d9488;
+    --color-accent-hover: #0f766e;
+    --color-accent-soft: #99f6e4;
+    --color-warning: #dc2626;
+    --color-success: #059669;
+    --color-info: #2563eb;
+    --color-text-main: #0f172a;
+    --color-text-muted: #64748b;
+  }
+
+  :root[data-theme="clinical-dark"] {
+    --color-bg: #080b0e;
+    --color-sidebar: #0c0f13;
+    --color-card: #12161c;
+    --color-border: #1e2530;
+    --color-accent: #14b8a6;
+    --color-accent-hover: #0d9488;
+    --color-accent-soft: #5eead4;
+    --color-warning: #ef4444;
+    --color-success: #10b981;
+    --color-info: #3b82f6;
+    --color-text-main: #f8fafc;
+    --color-text-muted: #94a3b8;
+  }
+
+  :root[data-theme="apple-dark"] {
+    --color-bg: #000000;
+    --color-sidebar: #0F0F0F;
+    --color-card: #1C1C1E;
+    --color-border: #2C2C2E;
+    --color-accent: #0A84FF;
+    --color-accent-hover: #409CFF;
+    --color-accent-soft: #66B2FF;
+    --color-warning: #FF453A;
+    --color-success: #30D158;
+    --color-info: #0A84FF;
+    --color-text-main: #FFFFFF;
+    --color-text-muted: #AEAEB2;
+  }
+
+  :root[data-theme="apple-light"] {
+    --color-bg: #F2F2F7;
+    --color-sidebar: #F2F2F7;
+    --color-card: #FFFFFF;
+    --color-border: #C6C6C8;
+    --color-accent: #007AFF;
+    --color-accent-hover: #0051C9;
+    --color-accent-soft: #99C8FF;
+    --color-warning: #FF3B30;
+    --color-success: #34C759;
+    --color-info: #007AFF;
+    --color-text-main: #000000;
+    --color-text-muted: #8E8E93;
+  }
+
+  :root[data-theme="sunset-dark"] {
+    --color-bg: #09090B;
+    --color-sidebar: #111318;
+    --color-card: #1A1D24;
+    --color-border: #2A2F38;
+    --color-accent: #F2B949;
+    --color-accent-hover: #D89A1F;
+    --color-accent-soft: #F7D98A;
+    --color-warning: #EF4444;
+    --color-success: #22C55E;
+    --color-info: #60A5FA;
+    --color-text-main: #F8FAFC;
+    --color-text-muted: #A1AAB8;
+  }
+
+  :root[data-theme="sunset-light"] {
+    --color-bg: #FDFDF8;
+    --color-sidebar: #F5F5F0;
+    --color-card: #FFFFFF;
+    --color-border: #E5E7EB;
+    --color-accent: #D97706;
+    --color-accent-hover: #B45309;
+    --color-accent-soft: #FCD34D;
+    --color-warning: #DC2626;
+    --color-success: #16A34A;
+    --color-info: #3B82F6;
+    --color-text-main: #111827;
+    --color-text-muted: #6B7280;
+  }
+
+  :root[data-theme="graphite-dark"] {
+    --color-bg: #0D0D0D;
+    --color-sidebar: #151515;
+    --color-card: #202124;
+    --color-border: #30343B;
+    --color-accent: #F2B949;
+    --color-accent-hover: #E3A92A;
+    --color-accent-soft: #F7D98A;
+    --color-warning: #F87171;
+    --color-success: #34D399;
+    --color-info: #60A5FA;
+    --color-text-main: #FFFFFF;
+    --color-text-muted: #B8BEC9;
+  }
+
+  :root[data-theme="graphite-light"] {
+    --color-bg: #F9FAFB;
+    --color-sidebar: #F3F4F6;
+    --color-card: #FFFFFF;
+    --color-border: #E5E7EB;
+    --color-accent: #D97706;
+    --color-accent-hover: #B45309;
+    --color-accent-soft: #FCD34D;
+    --color-warning: #DC2626;
+    --color-success: #10B981;
+    --color-info: #3B82F6;
+    --color-text-main: #111827;
+    --color-text-muted: #6B7280;
+  }
+
+  :root[data-theme="navy-dark"] {
+    --color-bg: #07111E;
+    --color-sidebar: #0E1828;
+    --color-card: #162435;
+    --color-border: #23374D;
+    --color-accent: #F2B949;
+    --color-accent-hover: #D99F26;
+    --color-accent-soft: #F7D98A;
+    --color-warning: #EF4444;
+    --color-success: #22C55E;
+    --color-info: #60A5FA;
+    --color-text-main: #F9FAFB;
+    --color-text-muted: #94A3B8;
+  }
+
+  :root[data-theme="navy-light"] {
+    --color-bg: #F8FAFC;
+    --color-sidebar: #F1F5F9;
+    --color-card: #FFFFFF;
+    --color-border: #E2E8F0;
+    --color-accent: #D97706;
+    --color-accent-hover: #B45309;
+    --color-accent-soft: #FCD34D;
+    --color-warning: #DC2626;
+    --color-success: #16A34A;
+    --color-info: #2563EB;
+    --color-text-main: #0F172A;
+    --color-text-muted: #64748B;
+  }
+
+  :root[data-theme="aurora-dark"] {
+    --color-bg: #09090B;
+    --bg-gradient: linear-gradient(180deg, #09090B 0%, #111827 55%, #0F172A 100%);
+    --color-sidebar: rgba(15, 23, 42, 0.4);
+    --color-card: rgba(30, 41, 59, 0.6);
+    --color-border: #334155;
+    --color-accent: #38BDF8;
+    --color-accent-hover: #0284C7;
+    --color-accent-soft: #7DD3FC;
+    --color-warning: #F87171;
+    --color-success: #34D399;
+    --color-info: #60A5FA;
+    --color-text-main: #F8FAFC;
+    --color-text-muted: #94A3B8;
+  }
+
+  :root[data-theme="aurora-light"] {
+    --color-bg: #F8FAFC;
+    --bg-gradient: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 55%, #CBD5E1 100%);
+    --color-sidebar: rgba(241, 245, 249, 0.6);
+    --color-card: rgba(255, 255, 255, 0.8);
+    --color-border: #CBD5E1;
+    --color-accent: #0284C7;
+    --color-accent-hover: #0369A1;
+    --color-accent-soft: #7DD3FC;
+    --color-warning: #DC2626;
+    --color-success: #16A34A;
+    --color-info: #2563EB;
+    --color-text-main: #0F172A;
+    --color-text-muted: #64748B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root { height: 100%; overflow: hidden; }
+  
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { 
+    background: var(--color-border); 
+    border-radius: 10px; 
+  }
+  ::-webkit-scrollbar-thumb:hover { 
+    background: var(--color-accent); 
+  }
+  ::selection { 
+    background: var(--color-accent); 
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--color-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+  }
+}

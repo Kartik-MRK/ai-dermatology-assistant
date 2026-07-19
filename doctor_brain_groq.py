@@ -21,20 +21,36 @@ def encode_image_for_groq(filepath):
     return base64.b64encode(buffer.getvalue()).decode("utf-8")
 
 
+def _get_client() -> Groq:
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("Missing GROQ_API_KEY in .env or environment")
+    return Groq(api_key=api_key)
+
+
+def _get_model() -> str:
+    return os.environ.get("GROQ_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+
+
+def call_llm(messages: list[dict]) -> str:
+    """Bare LLM call used by the memory pipeline (no vision, no system injection)."""
+    response = _get_client().chat.completions.create(
+        model=_get_model(),
+        max_completion_tokens=1000,
+        messages=messages,
+    )
+    return response.choices[0].message.content
+
+
 def _encode_cv2_frame(frame) -> str:
     """Encode an OpenCV BGR frame to a base64 JPEG string."""
     _, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
     return base64.b64encode(buf.tobytes()).decode("utf-8")
 
 
-def brain_of_the_doctor(patient_text, image_filepath=None, video_filepath=None):
-    groq_api_key = os.environ.get("GROQ_API_KEY")
-    if not groq_api_key:
-        raise ValueError("Missing GROQ_API_KEY in .env or environment")
-
-    if not image_filepath and not video_filepath:
-        raise ValueError("Please upload a skin image or video.")
-
+def brain_of_the_doctor(
+    patient_text, image_filepath=None, video_filepath=None, memory_context: str = ""
+):
     # ── build content blocks ──────────────────────────────────────────────────
     content = []
 
@@ -52,36 +68,41 @@ def brain_of_the_doctor(patient_text, image_filepath=None, video_filepath=None):
 
     content.append({"type": "text", "text": prompt})
 
-    # static skin image (always include if provided)
     if image_filepath:
         content.append({
             "type": "image_url",
             "image_url": {"url": f"data:image/jpeg;base64,{encode_image_for_groq(image_filepath)}"},
         })
 
-    # video frames extracted via ORB pipeline
     if has_video:
-        frames = extract_best_frames(video_filepath)
-        for frame in frames:
+        for frame in extract_best_frames(video_filepath):
             content.append({
                 "type": "image_url",
                 "image_url": {"url": f"data:image/jpeg;base64,{_encode_cv2_frame(frame)}"},
             })
 
-    client = Groq(api_key=groq_api_key)
-    response = client.chat.completions.create(
-        model=os.environ.get("GROQ_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"),
+    system_msg = (
+        "You are a knowledgeable and empathetic dermatology assistant. "
+        "When a patient describes symptoms WITHOUT providing an image or video, give your best preliminary assessment based on the description alone — "
+        "do NOT refuse to answer. If the description is vague or more visual detail would help, ASK the patient for an image or video. "
+        "Ask relevant follow-up questions if needed to narrow down the diagnosis (e.g., duration, location, itching, spreading, prior history). "
+        "When visual media IS provided, analyse it carefully and integrate it with the patient text. "
+        "Keep responses concise (2–4 sentences), conversational, and avoid markdown formatting "
+        "since responses may be converted to audio."
+    )
+    if memory_context:
+        system_msg = f"{system_msg}\n\n{memory_context}"
+
+    response = _get_client().chat.completions.create(
+        model=_get_model(),
         max_completion_tokens=1000,
         messages=[
-            {
-                "role": "system",
-                "content": "You are a careful skin care assistant. Give general information, not a diagnosis.",
-            },
+            {"role": "system", "content": system_msg},
             {"role": "user", "content": content},
         ],
     )
-
     return response.choices[0].message.content
+
 
 
 # OLD CODE KEPT FOR REFERENCE
